@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ScreenSeamLock</AssemblyName>
+    <RootNamespace>ScreenSeam.LockScreen</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>../ScreenSeam/app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/icon/screenseam.ico</ApplicationIcon>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScreenSeam.Core/ScreenSeam.Core.csproj" />
+  </ItemGroup>
+</Project>

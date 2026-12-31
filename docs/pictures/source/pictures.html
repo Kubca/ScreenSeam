@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:1000px;overflow:hidden;font-family:"Segoe UI";-webkit-font-smoothing:antialiased}
+.s{position:relative;width:1600px;height:1000px;overflow:hidden}
+.dark{background:radial-gradient(1100px 620px at 50% 62%,#3a2a1c 0,#1b1714 55%,#100f0e 100%);color:#f6f3ef}
+.light{background:radial-gradient(1200px 700px at 50% 30%,#fff 0,#f3f2f1 55%,#e2e0de 100%);color:#1b1a19}
+h1{position:absolute;left:110px;top:92px;font-weight:600;font-size:88px;line-height:.98;letter-spacing:-.036em;white-space:pre-line}
+p.b{position:absolute;left:114px;font-size:29px;line-height:1.38;letter-spacing:-.008em;width:760px}.dark p.b{color:#c9c1b8}.light p.b{color:#5b5753}
+.d{position:absolute;border-radius:13px;background:#000;box-shadow:0 0 0 7px #17171a,0 0 0 8.5px #8d8d92,0 0 0 9.5px #2a2a2d,0 40px 70px -18px rgba(0,0,0,.55),0 90px 120px -40px rgba(0,0,0,.4)}
+.light .d{box-shadow:0 0 0 7px #17171a,0 0 0 8.5px #b9b9be,0 0 0 9.5px #56565a,0 34px 60px -20px rgba(40,30,20,.45),0 80px 110px -40px rgba(40,30,20,.3)}
+.v{position:absolute;inset:0;overflow:hidden;border-radius:7px;background-repeat:no-repeat}
+.g{position:absolute;inset:0;border-radius:7px;background:linear-gradient(118deg,rgba(255,255,255,.13) 0,rgba(255,255,255,.03) 32%,transparent 33%);pointer-events:none}
+.seam{position:absolute;width:5px;border-radius:3px;background:linear-gradient(#ffb04a00,#ffc46b 12%,#fff0cf 50%,#ffc46b 88%,#ffb04a00);box-shadow:0 0 12px 3px #ff9a2e,0 0 44px 12px rgba(255,140,30,.6),0 0 120px 34px rgba(255,130,20,.32)}
+.w{position:absolute;border-radius:2.4em;overflow:hidden;background:#fbfaf9;box-shadow:0 2.6em 7em rgba(0,0,0,.5),0 0 0 .22em rgba(0,0,0,.22);color:#26231f}
+.w .t{height:7.4em;display:flex;align-items:center;padding:0 3em;border-bottom:.2em solid #e7e3df;background:#f6f4f2}.w .t b{font-size:3.1em;font-weight:600}.w .t i{margin-left:auto;display:flex;gap:4.4em}.w .t i s{width:2.9em;height:2.9em;border-radius:50%;background:#d9d4cf}.w .t i s:last-child{background:#f39a35}
+.w .c{display:grid;grid-template-columns:28% 1fr;height:calc(100% - 7.4em)}.w .n{background:#f1eeeb;padding:3em 2em;display:flex;flex-direction:column;gap:1.4em}.w .n u{text-decoration:none;font-size:3em;line-height:1;padding:.75em .8em;border-radius:.6em;color:#6b655f;white-space:nowrap}.w .n u:nth-child(2){background:#fff;color:#221f1b;font-weight:600;box-shadow:0 .1em .5em rgba(0,0,0,.09)}
+.w .m{padding:3em;display:flex;flex-direction:column;gap:2.4em;min-width:0}.w .m .ph{flex:1;border-radius:1.8em;background:url(light.webp) 58% 50%/cover}.w .m .r{display:flex;gap:2em;height:24%}.w .m .r div{flex:1;border-radius:1.5em;background:url(dark.webp) 20% 50%/420%}.w .m .r div:nth-child(2){background-position:52% 50%}.w .m .r div:nth-child(3){background-position:88% 50%}
+.lab{position:absolute;font-size:25px;font-weight:600;letter-spacing:-.005em;white-space:nowrap}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style><div id=r></div><script>
+const M=[[-597,34,597,336],[0,0,697,392],[697,62,527,296]],ROWS=[1440,2160,1080],L0=-597,W0=1821,MID=697,H0=392
+const win=(x,y,w,h,e,o='')=>`<div class=w style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${e}px;${o}"><div class=t><b>Studio</b><i><s></s><s></s><s></s></i></div><div class=c><div class=n><u>Library</u><u>Glass</u><u>Light</u><u>Shared</u><u>Archive</u></div><div class=m><div class=ph></div><div class=r><div></div><div></div><div></div></div></div></div></div>`
+function desk({k,x,y,gap=22,paper='dark.webp',wins=[],only=[0,1,2],seams=[],alone=0,over={}}){let o='';const off=i=>(i-1)*gap
+ for(const i of only){const [l,t,w,h]=M[i],L=x+l*k+off(i),T=y+t*k,B=Math.max(W0*k,H0*k*3)
+  let inner='';for(const a of wins){if(a.only!==undefined&&a.only!==i)continue;const z=a.raw&&i==2?(ROWS[1]/M[1][3])*(M[2][3]/ROWS[2]):1,wx=z>1?MID+(a.x-MID)*z:a.x,wy=z>1?M[2][1]+(a.y+a.h*.55-200)*z:a.y
+   inner+=win((wx-l)*k,(wy-t)*k,a.w*z*k,a.h*z*k,k*z*(a.e||1)*1.5,a.o)}
+  const own=alone?'background-size:cover;background-position:50% 50%':`background-size:${B}px auto;background-position:${-(l-L0)*k-(B-W0*k)/2}px ${-t*k-(B/3-H0*k)/2}px`
+  o+=`<div class=d style="left:${L}px;top:${T}px;width:${w*k}px;height:${h*k}px"><div class=v style="background-image:url(${paper});${own}">${inner}${over[i]||''}</div><div class=g></div></div>`}
+ for(const s of seams){const L=x+(s?MID:0)*k+(s?gap/2:-gap/2),a=M[s?2:0],T=y+(a[1]+4)*k;o+=`<div class=seam style="left:${L-2.5}px;top:${T}px;height:${(a[3]-8)*k}px"></div>`}
+ return o}
+const clock=k=>`<div style="position:absolute;inset:0;background:rgba(0,0,0,.2)"></div><div style="position:absolute;left:0;right:0;top:${46*k}px;text-align:center;color:#fff;font-weight:600;font-size:${62*k}px;line-height:1;letter-spacing:-.02em">8:27</div><div style="position:absolute;left:0;right:0;top:${114*k}px;text-align:center;color:#fff;font-weight:600;font-size:${15*k}px">Thursday, December 31</div>`
+const dim='<div style="position:absolute;inset:0;background:rgba(0,0,0,.2)"></div>',black='<div style="position:absolute;inset:0;background:#000"></div>'
+const shot=(f,w,x,y,c)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;border-radius:${w*.0177}px;overflow:hidden;box-shadow:${c}"><img src=${f} style="width:100%;display:block"></div>`
+const cur=(x,y,s,f='#fff',e='#111',o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M0 0V17.2L4.1 13.4 6.9 19.9 9.6 18.7 6.9 12.4H12.4Z" fill="${f}" stroke="${e}" stroke-width="1.25" stroke-linejoin="round"/></g>`
+const S={
+1:()=>`<div class="s dark"><img src=../../../assets/icon/screenseam-512.png style="position:absolute;left:110px;top:88px;width:104px;border-radius:25px"><h1 style="top:222px;font-size:104px">Different displays.\nOne desk.</h1><p class=b style="top:452px;width:760px">The cursor and your windows cross between them as if there were no seam.</p>${desk({k:1.17,x:392,y:566,seams:[0,1],wins:[{x:520,y:70,w:350,h:228}]})}</div>`,
+2:()=>{const k=1.56,x=-170,y=340,g=22,X=m=>x+m*k+(m>MID?g:0),Y=m=>y+m*k,hx=400,hy=300,ex=862,h=252,wy=M[2][1]+((h/M[1][3]*ROWS[1]-ROWS[2])*M[2][3]/ROWS[2])
+ const at=m=>hy+(h-hy)*(m-hx)/(MID-hx)
+ return `<div class="s light"><h1>The cursor goes\nwhere your hand goes</h1>${desk({k,x,y,only:[1,2],seams:[1]})}<svg width=1600 height=1000><defs><filter id=b><feGaussianBlur stdDeviation=9 /></filter></defs>
+ <path d="M${X(hx)} ${Y(hy)}L${X(ex)} ${Y(at(ex))}" stroke="#ff9a2e" stroke-width=16 opacity=.6 filter=url(#b)></path><path d="M${X(hx)} ${Y(hy)}L${X(ex)} ${Y(at(ex))}" stroke="#ffd08a" stroke-width=5 stroke-linecap=round></path>
+ <path d="M${X(MID+3)} ${Y(wy)}L${X(ex)} ${Y(wy+at(ex)-h)}" stroke="#fff" stroke-opacity=.75 stroke-width=4 stroke-dasharray="2 13" stroke-linecap=round></path>
+ ${cur(X(ex),Y(at(ex)),3.3)}${cur(X(ex),Y(wy+at(ex)-h),3.3,'#fff','#111',.5)}</svg>
+ <div class=lab style="left:${X(ex)+58}px;top:${Y(at(ex))+20}px;color:#fff;text-shadow:0 1px 10px #000">ScreenSeam</div><div class=lab style="left:${X(ex)+58}px;top:${Y(wy+at(ex)-h)+18}px;color:#fff;text-shadow:0 1px 10px #000;opacity:.85">Windows alone, ${Math.round((h-wy)/10)} cm off</div></div>`},
+3:()=>`<div class="s dark"><h1>One window,\none size</h1><p class=b style="top:296px;width:560px">It looks the same on both sides of the edge, all the way across.</p>
+ ${desk({k:1.22,x:28,y:480,only:[1,2],seams:[1],wins:[{x:480,y:96,w:390,h:246}]})}
+ <div class=lab style="left:884px;top:92px;color:#c9c1b8">Windows alone</div>${desk({k:.48,x:890,y:150,gap:16,only:[1,2],wins:[{x:480,y:96,w:390,h:246,raw:1}]})}</div>`,
+4:()=>{const k=1.13,x=752,y=460;return `<div class="s light"><h1>Drop it anywhere.\nIt stays, and it fits.</h1><p class=b style="top:302px;width:900px">A window too large for the smaller display shrinks to its size instead of hanging over the edge.</p>
+ ${desk({k,x,y,only:[0,1],seams:[0],paper:'light.webp',wins:[{x:-597,y:34,w:597,h:324,e:1.45,o:'border-radius:0'}]})}
+ <svg width=1600 height=1000><rect x="${x-597*k-22}" y="${y+34*k}" width="${800*k+22}" height="${400*k}" rx=20 fill="#ff9a2e" fill-opacity=.07 stroke="#e07c10" stroke-width=4 stroke-dasharray="3 14" stroke-linecap=round></rect></svg>
+ <div class=lab style="left:${x+24*k}px;top:${y+54*k}px;color:#7a3f04">Its size before</div></div>`},
+5:()=>`<div class="s dark"><h1>Your desk,\ndrawn to scale</h1><p class=b style="top:128px;left:900px;width:590px">Every display in millimetres, with the logo of its maker. 264 brands are built in.</p>${shot('app-desk.webp',1010,295,322,'0 50px 110px -20px #000,0 0 190px rgba(255,140,40,.2)')}</div>`,
+6:()=>`<div class="s light"><h1>Too lazy to set it up?\nYour AI agent isn\u2019t.</h1><div style="position:absolute;left:110px;top:330px;max-width:1010px;padding:26px 38px;border-radius:34px 34px 34px 10px;background:#fff;box-shadow:0 24px 50px -22px rgba(70,40,10,.35);font-size:28px;line-height:1.36">The Dell stands in the middle, the BenQ on the right is six centimetres lower. Stretch my wallpaper over all of them.</div><div style="position:absolute;left:110px;top:476px;width:1380px;height:640px;border-radius:26px;background:#171513;box-shadow:0 0 0 1.5px #000,0 60px 110px -30px rgba(60,35,10,.55);color:#d8d1c9;padding:38px 54px;font:24.5px/1.36 Consolas;white-space:pre">${[
+ ['seam displays',`1  Acer XB271HU\n   2560 x 1440, 100 %, 165 Hz, DisplayPort\n   on the desk 597 x 336 mm at -597, 34\n2  DELL U3223QE  (main)\n   3840 x 2160, 150 %, 60 Hz, DisplayPort\n   on the desk 697 x 392 mm at 0, 0\n3  BenQ GW2480\n   1920 x 1080, 100 %, 60 Hz, HDMI\n   on the desk 527 x 296 mm at 697, 0\n`],['seam move BenQ 697 60',''],['seam wallpaper D:\\Pictures\\ribbon.jpg','']].map(([a,b])=>`<span style="color:#f39a35">&gt; </span><span style="color:#fff">${a}</span>\n${b}`).join("")}</div></div>`,
+7:()=>`<div class="s dark"><h1>One picture,\nall the way across</h1><p class=b style="top:296px;width:640px">Cut by the real size and place of every display, so the lines meet.</p>
+ <div class=lab style="left:930px;top:92px;color:#c9c1b8">Windows alone</div>${desk({k:.3,x:1118,y:150,gap:12,alone:1})}
+ ${desk({k:1.17,x:392,y:500})}</div>`,
+8:()=>`<div class="s dark"><h1>Locked.\nNot blacked out.</h1><p class=b style="top:296px;width:640px">Your wallpaper stays on every display, not only on the main one.</p>
+ <div class=lab style="left:930px;top:92px;color:#c9c1b8">Windows alone</div>${desk({k:.3,x:1118,y:150,gap:12,over:{0:black,1:clock(.3),2:black}})}
+ ${desk({k:1.17,x:392,y:500,over:{0:dim,1:clock(1.17),2:dim}})}</div>`,
+9:()=>`<div class="s light"><h1>Only what\nyou ask for</h1><p class=b style="top:128px;left:900px;width:590px">Add-ons come with the program and sleep until you install them.</p>${shot('app-extras.webp',1010,295,322,'0 0 0 1px rgba(90,60,30,.12),0 60px 110px -34px rgba(80,45,10,.5)')}</div>`,
+share:()=>`<div class="s dark" style="width:1280px;height:640px;background:radial-gradient(900px 460px at 50% 80%,#4a3420 0,#1d1815 60%,#100f0e 100%)"><img src=../../../assets/icon/screenseam-512.png style="position:absolute;left:64px;top:56px;width:150px;border-radius:36px"><h1 style="left:246px;top:46px;font-size:112px">ScreenSeam</h1><p class=b style="left:252px;top:164px;width:960px;font-size:41px;color:#e3dbd2">Different displays. One desk.</p>${desk({k:.95,x:309,y:276,seams:[0,1],wins:[{x:520,y:62,w:360,h:240,e:1.2}]})}</div>`}
+r.innerHTML=S[location.hash.slice(1)||1]()
+</script>

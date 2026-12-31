@@ -1,0 +1,83 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Test
+        run: dotnet test tests/ScreenSeam.Tests -c Release
+      - name: Publish
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "" }
+          ./build/publish.ps1 -Version $version
+      - name: Installer
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $compiler)) { choco install innosetup --no-progress -y }
+          $version = (Get-Item artifacts/ScreenSeam/ScreenSeam.exe).VersionInfo.ProductVersion
+          & $compiler /Qp "/DVersion=$version" build/installer/ScreenSeam.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem artifacts -File | Get-FileHash | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Join-String -Separator "`n" -OutputSuffix "`n" | Set-Content artifacts/SHA256SUMS.txt -NoNewline
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ScreenSeam
+          path: |
+            artifacts/*.zip
+            artifacts/*.exe
+            artifacts/*.txt
+
+  check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ScreenSeam
+          path: artifacts
+      - name: Install, start, update and remove
+        shell: pwsh
+        run: ./build/check_installer.ps1 artifacts/ScreenSeam-setup.exe
+      - name: Logs
+        if: always()
+        shell: pwsh
+        run: Get-Content "$env:LOCALAPPDATA\ScreenSeam\logs\*" -Tail 60 -ErrorAction SilentlyContinue
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ScreenSeam
+          path: artifacts
+      - name: Release
+        run: |
+          awk -v title="## ${GITHUB_REF_NAME#v}" '$0 == title { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" artifacts/* --title "ScreenSeam ${GITHUB_REF_NAME#v}" --notes-file notes.md

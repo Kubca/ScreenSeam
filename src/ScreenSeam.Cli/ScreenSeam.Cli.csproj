@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>seam</AssemblyName>
+    <RootNamespace>ScreenSeam.Cli</RootNamespace>
+    <ApplicationIcon>../../assets/icon/screenseam.ico</ApplicationIcon>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScreenSeam.Core/ScreenSeam.Core.csproj" />
+  </ItemGroup>
+</Project>

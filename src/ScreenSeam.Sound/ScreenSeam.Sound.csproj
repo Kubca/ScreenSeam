@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ScreenSeamSound</AssemblyName>
+    <RootNamespace>ScreenSeam.Sound</RootNamespace>
+    <ApplicationIcon>../../assets/icon/screenseam.ico</ApplicationIcon>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScreenSeam.Core/ScreenSeam.Core.csproj" />
+  </ItemGroup>
+</Project>

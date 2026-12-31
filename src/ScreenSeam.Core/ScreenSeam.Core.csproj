@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>ScreenSeam</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../assets/brands/brands.json" LogicalName="brands.json" Condition="Exists('../../assets/brands/brands.json')" />
+    <EmbeddedResource Include="../../assets/brands/pnp.json" LogicalName="pnp.json" Condition="Exists('../../assets/brands/pnp.json')" />
+    <EmbeddedResource Include="../../assets/words/*.json" LogicalName="words.%(Filename).json" />
+    <InternalsVisibleTo Include="ScreenSeam.Tests" />
+  </ItemGroup>
+</Project>

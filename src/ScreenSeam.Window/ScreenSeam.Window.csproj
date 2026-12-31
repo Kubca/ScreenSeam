@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ScreenSeamWindow</AssemblyName>
+    <RootNamespace>ScreenSeam.Ui</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>../ScreenSeam/app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/icon/screenseam.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScreenSeam.Core/ScreenSeam.Core.csproj" />
+    <Resource Include="Glass/glass.ps" />
+    <Resource Include="../../assets/icon/screenseam-512.png" Link="icon.png" />
+    <Resource Include="../../assets/icon/screenseam.ico" Link="icon.ico" />
+    <Resource Include="../../assets/window/*" Link="window/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../assets/brands/*.svg" LogicalName="logo.%(Filename)" />
+  </ItemGroup>
+</Project>
